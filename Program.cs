@@ -3,7 +3,6 @@ using Azure.AI.OpenAI;
 using Azure.Identity;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using OpenAI;
 
 
 string endpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT")
@@ -14,9 +13,10 @@ string deploymentName = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYM
 
 AIAgent agent = new AzureOpenAIClient(
     new Uri(endpoint),
-    new AzureCliCredential())
+    new DefaultAzureCredential())
         .GetChatClient(deploymentName)
-        .CreateAIAgent(instructions: "You are good at telling jokes.", name: "Joker");
+        .AsIChatClient()
+        .AsAIAgent(instructions: "You are good at telling jokes.", name: "Joker");
 
 // 画像を含むメッセージを送信する場合
 /*
